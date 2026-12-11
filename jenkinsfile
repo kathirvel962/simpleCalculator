@@ -5,7 +5,7 @@ pipeline {
     stages {
         stage('Check Tools') {
             steps {
-                bat 'java -version'
+                bat '"C:/Program Files/Java/jdk-25/bin/java.exe" -version'
                 bat 'mvn -version'
                 bat 'node -version'
                 bat 'npm -version'
