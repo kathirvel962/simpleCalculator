@@ -6,7 +6,7 @@ pipeline {
         stage('Check Tools') {
             steps {
                 bat '"C:/Program Files/Java/jdk-25/bin/java.exe" -version'
-                bat 'mvn -version'
+               bat '"C:/Users/iamka/Maven/apache-maven-3.9.6/bin/mvn.cmd" -version'
                 bat 'node -version'
                 bat 'npm -version'
             }
@@ -15,7 +15,7 @@ pipeline {
         stage('Backend Tests') {
             steps {
                 dir('backend') {
-                    bat 'mvn -B clean test'
+                   bat '"C:/Users/iamka/Maven/apache-maven-3.9.6/bin/mvn.cmd" -B clean test'
                 }
             }
         }
