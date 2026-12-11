@@ -1,0 +1,41 @@
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Check Tools') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
+                bat 'node -version'
+                bat 'npm -version'
+            }
+        }
+
+        stage('Backend Tests') {
+            steps {
+                dir('backend') {
+                    bat 'mvn -B clean test'
+                }
+            }
+        }
+
+        stage('Frontend Build') {
+            steps {
+                dir('frontend') {
+                    bat 'npm ci'
+                    bat 'npm run build'
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Calculator CI Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Calculator CI Pipeline failed. Check Console Output.'
+        }
+    }
+}
