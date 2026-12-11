@@ -1,0 +1,9 @@
+# Dependencies & builds
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Environment overrides
+frontend/.env.local
+.DS_Store
+*.log
